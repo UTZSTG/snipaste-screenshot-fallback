@@ -1,6 +1,6 @@
 ---
 name: snipaste-screenshot-fallback
-description: "在 Windows 内置截图出现 FrameArrived timed out、Citrix/远程桌面画面无法获取时，使用已有 Snipaste 将前台窗口截图保存到本地并读取。用于用户请求的截图回退和连续观察，不修复底层捕获接口，不扩展桌面操作权限。"
+description: "在 Windows 内置截图出现 FrameArrived timed out、Citrix/远程桌面画面无法获取时，依赖必需的 Snipaste 应用将前台窗口截图保存到本地并读取。用于用户请求的截图回退和连续观察，不修复底层捕获接口，不扩展桌面操作权限。"
 ---
 
 # Snipaste 截图回退
@@ -11,10 +11,16 @@ description: "在 Windows 内置截图出现 FrameArrived timed out、Citrix/远
 
 使用前先读当前可用的 computer-use skill 和工具文档，按其要求选择真实窗口、执行输入；本 skill 仅补充截图方式，不替换控制接口或扩大权限。若当前工具禁止某种替代接口，遵守该限制。公开版使用通用路径示例；配置与适用范围见 [README](README.md)。
 
+## 必需应用依赖
+
+本 skill 必须使用 Snipaste。使用回退前，先确认本机有可正常启动的 Snipaste，并核实可执行文件路径。
+
+如果找不到 Snipaste、无法启动，或 Snipaste 调用失败且按下文排查后仍不可用，向用户说明实际错误，并提供 [Snipaste 官方下载页](https://www.snipaste.com/)，引导用户下载 Windows 版并安装；若已安装，请先确认路径，必要时从官网重新安装。不要自行安装，也不要声称截图已成功。缺少可用的 Snipaste 时，停止本回退，等用户确认应用可用后再继续。
+
 ## 选择回退路径
 
 1. 内置截图首次失败后，保留完整错误与窗口标题；按当前工具允许的恢复步骤检查窗口绑定。若已知是同一窗口持续出现 `FrameArrived timed out`，不要反复重建连接或重复失败截图。
-2. 确认本机已存在 Snipaste，并核实其可执行路径。不要为截图问题修改驱动、权限、ACL、安全设置或远程服务器配置。
+2. 按上面的必需依赖要求确认 Snipaste 可用。不要为截图问题修改驱动、权限、ACL、安全设置或远程服务器配置。
 3. 用受支持的桌面接口列出窗口，唯一选中目标并激活。窗口ID必须来自当次枚举，不能复用历史数字。Snipaste 的 `--active-window` 捕获当前前台窗口，不会按后台窗口句柄截图。
 4. 准备当前允许写入的本地临时目录。选择一个本任务专用PNG文件反复覆盖，例如项目 `.screen-tmp` 中的文件；不要在每次观察时新建一套文件夹。
 

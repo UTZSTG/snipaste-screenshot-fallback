@@ -10,7 +10,7 @@
 
 ## 使用条件
 
-- Windows 桌面已解锁，已安装并核实 Snipaste 路径。
+- Windows 桌面已解锁。Snipaste 是必需依赖；请从 [Snipaste 官方下载页](https://www.snipaste.com/) 获取 Windows 版，并在使用前确认程序可以启动、路径正确。
 - AI 助手具有当前任务允许的桌面工具、命令执行和本地图像读取能力。
 - 命令示例中的 `C:\Tools` 与 `C:\Work` 路径需要按实际环境修改。
 - 此仓库提供操作指引，不包含 Snipaste 软件、电脑控制服务或截图数据。
